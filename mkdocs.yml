@@ -1,0 +1,125 @@
+site_name: 光學產業知識庫
+site_description: 個人整理的光學模組產業學習筆記，涵蓋 AR/VR、車用光學、3D Sensing、矽光子 CPO、通用製程技術
+site_url: https://zxc5118690.github.io/optical-wiki/
+repo_url: https://github.com/zxc5118690/optical-wiki
+repo_name: optical-wiki
+
+theme:
+  name: material
+  language: zh-TW
+  font: false  # 透過 extra.css 自行載入 Inter / Noto Sans TC / Noto Serif TC / JetBrains Mono
+  palette:
+    - scheme: default
+      primary: custom
+      accent: custom
+      toggle:
+        icon: material/weather-night
+        name: 切換深色模式
+    - scheme: slate
+      primary: custom
+      accent: custom
+      toggle:
+        icon: material/weather-sunny
+        name: 切換淺色模式
+  features:
+    - navigation.tabs
+    - navigation.tabs.sticky
+    - navigation.sections
+    - navigation.expand
+    - navigation.path
+    - navigation.top
+    - navigation.footer
+    - search.highlight
+    - search.share
+    - search.suggest
+    - content.code.copy
+    - content.tooltips
+    - toc.follow
+
+plugins:
+  - search:
+      lang: zh
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - md_in_html
+  - pymdownx.details
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+  - pymdownx.tabbed:
+      alternate_style: true
+  - tables
+  - toc:
+      permalink: true
+
+nav:
+  - 首頁: index.md
+  - AR/VR 眼鏡:
+    - 概覽: ar-vr/index.md
+    - 零基礎入門: ar-vr/intro.md
+    - 第一層 全景框架:
+      - 技術體系: ar-vr/landscape/tech-system.md
+      - 光機技術演進: ar-vr/landscape/evolution.md
+      - 產業全景: ar-vr/landscape/industry.md
+    - 第二層 核心元件:
+      - 光學架構: ar-vr/landscape/optics-overview.md
+      - 光引擎類型: ar-vr/light-engine/overview.md
+      - Micro-LED 彩色化: ar-vr/light-engine/micro-led.md
+      - 波導技術分類: ar-vr/waveguide/overview.md
+    - 第三層 組裝製程:
+      - 元件體系: ar-vr/landscape/components.md
+      - AA 主動對位: ar-vr/assembly/aa-principle.md
+      - X-Cube 與光機 AA: ar-vr/light-engine/x-cube.md
+    - 延伸議題:
+      - 雷射掃描 LBS: ar-vr/landscape/lbs.md
+      - 長期配戴健康: ar-vr/health/overview.md
+  - 車用光學:
+    - 概覽: automotive/index.md
+    - LiDAR 雷射雷達: automotive/lidar.md
+    - HUD 抬頭顯示: automotive/hud.md
+    - 鏡頭 AOI: automotive/camera-aoi.md
+    - 車規認證: automotive/automotive-grade.md
+  - 3D Sensing:
+    - 概覽: sensing-3d/index.md
+    - VCSEL:
+      - VCSEL 概論: sensing-3d/vcsel/overview.md
+      - 晶粒檢測 (LIV/AOI/Beam): sensing-3d/vcsel/die-inspection.md
+      - Eye Safety (IEC 60825): sensing-3d/vcsel/eye-safety.md
+    - ToF 飛行時間:
+      - ToF 概論: sensing-3d/tof/overview.md
+      - 模組與精度: sensing-3d/tof/modules.md
+    - 結構光:
+      - 結構光概論: sensing-3d/structured-light/overview.md
+      - DOE 與 Diffuser: sensing-3d/structured-light/doe-diffuser.md
+    - Projector AA 對位: sensing-3d/projector-aa.md
+  - 矽光子 CPO:
+    - 概覽: cpo/index.md
+    - 最近在紅什麼: cpo/overview.md
+    - 光耦合與對位: cpo/coupling-alignment.md
+    - 製程環節詳解: cpo/process.md
+    - 供應鏈與分工: cpo/supply-chain.md
+  - 通用製程:
+    - 概覽: process/index.md
+    - 光學材料與鏡片:
+      - 鏡片形狀: process/lens-shape.md
+      - 鏡片製造方式: process/lens-manufacturing.md
+      - 配相配穴: process/mold-matching.md
+    - 組裝與品質控制:
+      - AI 視覺檢測與 AOI: process/ai-aoi.md
+      - AI 鏡片配對與 Binning: process/ai-binning.md
+      - 光學檢測名詞: process/optical-metrics.md
+      - 鏡頭組裝產業: process/lens-assembly-industry.md
+  - 術語速查: glossary/index.md
+  - 關於: about.md
+
+extra_css:
+  - assets/extra.css
+
+extra:
+  social:
+    - icon: fontawesome/brands/github
+      link: https://github.com/zxc5118690

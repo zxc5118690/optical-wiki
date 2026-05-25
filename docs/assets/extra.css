@@ -1,0 +1,503 @@
+/* ============================================================
+   光學產業知識庫 — 精密科技教科書視覺（極簡版 v2）
+   設計原則：少即是多。安靜、有秩序、可讀性優先。
+   - 暖橘只用於 hover / 強調，不用於常駐邊框
+   - 拿掉方格紙背景，Hero 改純白
+   - Card 統一用 Material 內建 grid cards 樣式精修
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap');
+
+/* ---------- Design Tokens (Light) ---------- */
+:root {
+  --opt-primary: #1a3a8a;
+  --opt-primary-light: #2e54b5;
+  --opt-accent: #ff7a45;
+
+  --opt-gray-50:  #fafafa;
+  --opt-gray-100: #f3f4f6;
+  --opt-gray-200: #e5e7eb;
+  --opt-gray-300: #d1d5db;
+  --opt-gray-400: #9ca3af;
+  --opt-gray-600: #4b5563;
+  --opt-gray-900: #1a1a1a;
+
+  --opt-font-sans: "Inter", "Noto Sans TC", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --opt-font-serif: "Noto Serif TC", Georgia, serif;
+  --opt-font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --md-primary-fg-color:        var(--opt-primary);
+  --md-primary-fg-color--light: var(--opt-primary-light);
+  --md-accent-fg-color:         var(--opt-primary-light);
+  --md-typeset-a-color:         var(--opt-primary);
+  --md-code-bg-color:           var(--opt-gray-100);
+}
+
+[data-md-color-scheme="slate"] {
+  --md-default-bg-color:        #0a0e1f;
+  --md-default-bg-color--light: #131830;
+  --md-default-fg-color:        #e5e7eb;
+  --md-primary-fg-color:        #4a6fd0;
+  --md-typeset-a-color:         #7a9aff;
+  --md-code-bg-color:           #131830;
+}
+
+/* ---------- Typography ---------- */
+body, .md-typeset {
+  font-family: var(--opt-font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.md-typeset {
+  font-size: 0.78rem;
+  line-height: 1.75;
+}
+
+.md-typeset p,
+.md-typeset li {
+  font-family: var(--opt-font-serif);
+}
+
+.md-typeset h1,
+.md-typeset h2,
+.md-typeset h3,
+.md-typeset h4 {
+  font-family: var(--opt-font-sans);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.md-typeset h1 {
+  font-size: 1.9rem;
+  margin-top: 0.4em;
+  margin-bottom: 0.8em;
+  color: var(--md-default-fg-color);
+}
+
+.md-typeset h2 {
+  font-size: 1.35rem;
+  margin-top: 2.2em;
+  padding-bottom: 0.3em;
+  border-bottom: 1px solid var(--opt-gray-200);
+}
+
+[data-md-color-scheme="slate"] .md-typeset h2 {
+  border-bottom-color: rgba(255, 255, 255, 0.1);
+}
+
+.md-typeset h3 {
+  font-size: 1.05rem;
+  margin-top: 1.6em;
+  color: var(--opt-primary);
+}
+
+[data-md-color-scheme="slate"] .md-typeset h3 {
+  color: #7a9aff;
+}
+
+.md-typeset code {
+  font-family: var(--opt-font-mono);
+  padding: 0.1em 0.4em;
+  border-radius: 3px;
+  font-size: 0.85em;
+  font-weight: 500;
+}
+
+/* ---------- Nav section header ---------- */
+.md-nav__item--section > .md-nav__link {
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--md-default-fg-color--light);
+  cursor: default;
+  pointer-events: none;
+  margin-top: 0.9rem;
+  padding-left: 0.6rem;
+  border-left: 2px solid var(--opt-gray-300);
+}
+
+[data-md-color-scheme="slate"] .md-nav__item--section > .md-nav__link {
+  border-left-color: rgba(255, 255, 255, 0.15);
+}
+
+.md-nav__item--section:first-child > .md-nav__link {
+  margin-top: 0.2rem;
+}
+
+/* ============================================================
+   HERO（極簡版：純色 + 細邊框 + 安靜留白）
+   ============================================================ */
+.opt-hero {
+  padding: 3rem 0 2.5rem;
+  margin-bottom: 2.5rem;
+  border-bottom: 1px solid var(--opt-gray-200);
+}
+
+[data-md-color-scheme="slate"] .opt-hero {
+  border-bottom-color: rgba(255, 255, 255, 0.1);
+}
+
+.opt-hero__eyebrow {
+  display: inline-block;
+  font-family: var(--opt-font-mono);
+  font-size: 0.65rem;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  color: var(--opt-gray-600);
+  margin-bottom: 1rem;
+}
+
+[data-md-color-scheme="slate"] .opt-hero__eyebrow {
+  color: #9ca3af;
+}
+
+.opt-hero__title {
+  font-family: var(--opt-font-sans);
+  font-size: 2.4rem;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  line-height: 1.15;
+  color: var(--opt-primary);
+  margin: 0 0 1rem;
+}
+
+[data-md-color-scheme="slate"] .opt-hero__title {
+  color: #ffffff;
+}
+
+.opt-hero__subtitle {
+  font-family: var(--opt-font-serif);
+  font-size: 0.95rem;
+  line-height: 1.75;
+  color: var(--opt-gray-600);
+  max-width: 40rem;
+  margin: 0 0 1.8rem;
+}
+
+[data-md-color-scheme="slate"] .opt-hero__subtitle {
+  color: #b0b8d0;
+}
+
+.opt-hero__cta {
+  display: flex;
+  gap: 0.7rem;
+  flex-wrap: wrap;
+}
+
+.opt-hero__cta .md-button {
+  font-family: var(--opt-font-sans);
+  font-weight: 600;
+  font-size: 0.78rem;
+  padding: 0.55rem 1.2rem;
+  border-radius: 4px;
+  letter-spacing: 0.01em;
+  transition: all 180ms ease;
+  cursor: pointer;
+}
+
+.opt-hero__cta .md-button--primary {
+  background: var(--opt-primary);
+  border-color: var(--opt-primary);
+  color: #ffffff;
+}
+
+.opt-hero__cta .md-button--primary:hover {
+  background: var(--opt-accent);
+  border-color: var(--opt-accent);
+  color: #ffffff;
+}
+
+.opt-hero__cta .md-button:not(.md-button--primary) {
+  background: transparent;
+  border: 1px solid var(--opt-gray-300);
+  color: var(--opt-primary);
+}
+
+[data-md-color-scheme="slate"] .opt-hero__cta .md-button:not(.md-button--primary) {
+  border-color: rgba(255, 255, 255, 0.2);
+  color: #7a9aff;
+}
+
+.opt-hero__cta .md-button:not(.md-button--primary):hover {
+  border-color: var(--opt-primary);
+  color: var(--opt-primary);
+}
+
+/* ============================================================
+   STATS（極簡：純文字 + 細分隔線，不要色塊背景）
+   ============================================================ */
+.opt-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0;
+  margin: 0 0 3rem;
+  padding: 0;
+}
+
+.opt-stat {
+  padding: 0.5rem 1.5rem;
+  border-left: 1px solid var(--opt-gray-200);
+}
+
+.opt-stat:first-child {
+  border-left: none;
+  padding-left: 0;
+}
+
+[data-md-color-scheme="slate"] .opt-stat {
+  border-left-color: rgba(255, 255, 255, 0.1);
+}
+
+.opt-stat__num {
+  display: block;
+  font-family: var(--opt-font-sans);
+  font-size: 2rem;
+  font-weight: 700;
+  line-height: 1.1;
+  color: var(--opt-primary);
+  letter-spacing: -0.02em;
+}
+
+[data-md-color-scheme="slate"] .opt-stat__num {
+  color: #ffffff;
+}
+
+.opt-stat__unit {
+  font-family: var(--opt-font-mono);
+  font-size: 0.85rem;
+  color: var(--opt-gray-400);
+  margin-left: 0.1rem;
+  font-weight: 400;
+}
+
+.opt-stat__label {
+  display: block;
+  font-family: var(--opt-font-sans);
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  color: var(--opt-gray-600);
+  margin-top: 0.4rem;
+  text-transform: uppercase;
+}
+
+[data-md-color-scheme="slate"] .opt-stat__label {
+  color: #9ca3af;
+}
+
+@media (max-width: 600px) {
+  .opt-stats {
+    grid-template-columns: 1fr;
+  }
+  .opt-stat {
+    border-left: none;
+    border-top: 1px solid var(--opt-gray-200);
+    padding: 1rem 0;
+  }
+  .opt-stat:first-child {
+    border-top: none;
+  }
+}
+
+/* ============================================================
+   GRID CARDS（Material 內建語法精修）
+   ============================================================ */
+.md-typeset .grid.cards > ul > li,
+.md-typeset .grid.cards > :not(ul) {
+  font-family: var(--opt-font-sans);
+  padding: 1.3rem;
+  border: 1px solid var(--opt-gray-200);
+  border-radius: 6px;
+  background: #ffffff;
+  box-shadow: none;
+  transition: all 200ms ease;
+}
+
+[data-md-color-scheme="slate"] .md-typeset .grid.cards > ul > li,
+[data-md-color-scheme="slate"] .md-typeset .grid.cards > :not(ul) {
+  background: #131830;
+  border-color: rgba(255, 255, 255, 0.1);
+}
+
+.md-typeset .grid.cards > ul > li:hover,
+.md-typeset .grid.cards > :not(ul):hover {
+  border-color: var(--opt-primary);
+  box-shadow: 0 4px 16px rgba(26, 58, 138, 0.08);
+}
+
+[data-md-color-scheme="slate"] .md-typeset .grid.cards > ul > li:hover {
+  border-color: var(--opt-primary-light);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4);
+}
+
+.md-typeset .grid.cards > ul > li > p:first-child > strong {
+  font-family: var(--opt-font-sans);
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--opt-primary);
+}
+
+[data-md-color-scheme="slate"] .md-typeset .grid.cards > ul > li > p:first-child > strong {
+  color: #ffffff;
+}
+
+.md-typeset .grid.cards > ul > li > hr {
+  margin: 0.6rem 0 0.8rem;
+  border-color: var(--opt-gray-200);
+}
+
+[data-md-color-scheme="slate"] .md-typeset .grid.cards > ul > li > hr {
+  border-color: rgba(255, 255, 255, 0.1);
+}
+
+.md-typeset .grid.cards > ul > li > p {
+  font-family: var(--opt-font-serif);
+  font-size: 0.8rem;
+  line-height: 1.65;
+  color: var(--opt-gray-600);
+}
+
+[data-md-color-scheme="slate"] .md-typeset .grid.cards > ul > li > p {
+  color: #b0b8d0;
+}
+
+.md-typeset .grid.cards > ul > li code {
+  background: var(--opt-gray-100);
+  color: var(--opt-primary);
+  font-weight: 600;
+  font-size: 0.7rem;
+  padding: 0.1rem 0.4rem;
+}
+
+[data-md-color-scheme="slate"] .md-typeset .grid.cards > ul > li code {
+  background: rgba(122, 154, 255, 0.15);
+  color: #7a9aff;
+}
+
+.md-typeset .grid.cards > ul > li a {
+  color: var(--opt-primary);
+  font-weight: 500;
+  transition: color 180ms ease;
+}
+
+[data-md-color-scheme="slate"] .md-typeset .grid.cards > ul > li a {
+  color: #7a9aff;
+}
+
+.md-typeset .grid.cards > ul > li a:hover {
+  color: var(--opt-accent);
+}
+
+/* ============================================================
+   ADMONITION（精修，安靜版）
+   ============================================================ */
+.md-typeset .admonition,
+.md-typeset details {
+  font-family: var(--opt-font-sans);
+  font-size: 0.78rem;
+  border-radius: 4px;
+  border: 1px solid var(--opt-gray-200);
+  border-left-width: 3px;
+  box-shadow: none;
+  background: var(--opt-gray-50);
+}
+
+[data-md-color-scheme="slate"] .md-typeset .admonition,
+[data-md-color-scheme="slate"] .md-typeset details {
+  background: #131830;
+  border-color: rgba(255, 255, 255, 0.08);
+}
+
+.md-typeset .admonition-title,
+.md-typeset summary {
+  font-family: var(--opt-font-sans);
+  font-weight: 600;
+  background: transparent !important;
+}
+
+.md-typeset .admonition.note,
+.md-typeset details.note { border-left-color: var(--opt-primary); }
+.md-typeset .admonition.tip,
+.md-typeset details.tip { border-left-color: #059669; }
+.md-typeset .admonition.info,
+.md-typeset details.info { border-left-color: #2563eb; }
+.md-typeset .admonition.warning,
+.md-typeset details.warning { border-left-color: #d97706; }
+.md-typeset .admonition.abstract,
+.md-typeset details.abstract { border-left-color: var(--opt-accent); }
+
+/* ============================================================
+   TABLES
+   ============================================================ */
+.md-typeset table:not([class]) {
+  font-family: var(--opt-font-sans);
+  font-size: 0.75rem;
+  border: 1px solid var(--opt-gray-200);
+  border-radius: 4px;
+  overflow: hidden;
+  box-shadow: none;
+}
+
+.md-typeset table:not([class]) th {
+  background: var(--opt-gray-50);
+  color: var(--opt-primary);
+  font-weight: 600;
+  border-bottom: 1px solid var(--opt-gray-200);
+}
+
+[data-md-color-scheme="slate"] .md-typeset table:not([class]) th {
+  background: #1a2040;
+  color: #7a9aff;
+  border-bottom-color: rgba(255, 255, 255, 0.1);
+}
+
+.md-typeset table:not([class]) tr:nth-child(even) {
+  background: var(--opt-gray-50);
+}
+
+[data-md-color-scheme="slate"] .md-typeset table:not([class]) tr:nth-child(even) {
+  background: rgba(255, 255, 255, 0.02);
+}
+
+/* ============================================================
+   Tabbed
+   ============================================================ */
+.md-typeset .tabbed-labels > label {
+  font-family: var(--opt-font-sans);
+  font-weight: 600;
+  font-size: 0.75rem;
+}
+
+.md-typeset .tabbed-set > input:checked + label {
+  color: var(--opt-primary);
+}
+
+/* ============================================================
+   RWD
+   ============================================================ */
+@media (max-width: 768px) {
+  .opt-hero {
+    padding: 2rem 0 1.8rem;
+  }
+  .opt-hero__title {
+    font-size: 1.7rem;
+  }
+  .opt-hero__subtitle {
+    font-size: 0.88rem;
+  }
+  .opt-hero__cta {
+    flex-direction: column;
+  }
+  .opt-hero__cta .md-button {
+    width: 100%;
+    text-align: center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+  }
+}
